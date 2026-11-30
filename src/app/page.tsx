@@ -115,14 +115,13 @@ export default function Home() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [docked, setDocked] = useState(false);
   const dockedRef = useRef(false);
-  const [active, setActive] = useState<SectionId>("home");
+  const [active, setActive] = useState<SectionId>("work");
   const [still, setStill] = useState(false);
   const [canRender, setCanRender] = useState(false);
   const [filter, setFilter] = useState("All");
   const [selected, setSelected] = useState<(typeof projects)[number] | null>(null);
   const [photo, setPhoto] = useState<Photo | null>(null);
   const [quote, setQuote] = useState(0);
-  const [flash, setFlash] = useState(0);
   const [falling, setFalling] = useState<{ x: number; y: number } | null>(null);
   // whatever opened a project or photo gets focus back when it closes
   const opener = useRef<HTMLElement | null>(null);
@@ -194,12 +193,13 @@ export default function Home() {
     (id: string) => {
       const scroll = scrollRef.current;
       if (!scroll) return;
-      const el = id === "home" ? null : scroll.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
+      // an id that isn't in the screen (like an old "#home" link) goes to the top
+      const el = scroll.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
       const top = el ? el.getBoundingClientRect().top - scroll.getBoundingClientRect().top + scroll.scrollTop : 0;
       const here = dockedRef.current;
       scroll.scrollTo({ top, behavior: here && !still ? "smooth" : "instant" });
       if (!here) scrollTo({ top: document.documentElement.scrollHeight, behavior: still ? "instant" : "smooth" });
-      history.replaceState(null, "", id === "home" ? location.pathname : `#${id}`);
+      history.replaceState(null, "", `#${id}`);
     },
     [still],
   );
@@ -210,7 +210,7 @@ export default function Home() {
       const a = (e.target as Element).closest?.("a[href^='#']");
       if (!a) return;
       e.preventDefault();
-      goTo(a.getAttribute("href")!.slice(1) || "home");
+      goTo(a.getAttribute("href")!.slice(1) || "work");
     };
     /** Arrive straight at the section in the address bar. */
     const arrive = () => {
@@ -259,7 +259,7 @@ export default function Home() {
       if (!dockedRef.current || !scroll) return;
       const t = e.target as Element;
       if (t.closest("[data-dial]")) return e.preventDefault();
-      if (scroll.contains(t) || t.closest(".screen-detail, .cam-menu")) return;
+      if (scroll.contains(t) || t.closest(".screen-overlay")) return;
       if (e.deltaY < 0 && scroll.scrollTop <= 0) return;
       e.preventDefault();
       scroll.scrollBy({ top: e.deltaY });
@@ -285,11 +285,6 @@ export default function Home() {
     setPhoto(null);
     return true;
   }, [selected, photo]);
-
-  /** The shutter: a flash (the camera then shows the email address). */
-  const hello = useCallback(() => {
-    if (!still) setFlash((f) => f + 1);
-  }, [still]);
 
   /** Fall into the Underground: darkness opens out of (x, y), then the next page. */
   const fall = useCallback(
@@ -366,7 +361,7 @@ export default function Home() {
 
   return (
     <>
-      <a className="skip-link" href="#home">
+      <a className="skip-link" href="#work">
         Skip to the camera
       </a>
       <header className="header">
@@ -398,7 +393,7 @@ export default function Home() {
                 <br />
                 and find a little fun and wonder in between :)
               </p>
-              <a className="text-link" href="#home">
+              <a className="text-link" href="#work">
                 take a look into my world <ArrowDown size={16} />
               </a>
             </div>
@@ -406,43 +401,22 @@ export default function Home() {
               className="camera-hit"
               aria-label="Turn the camera around and look inside"
               data-cursor-label="Look"
-              onClick={() => goTo("home")}
+              onClick={() => goTo("work")}
             />
             <div className="hero-bottom">
-              <a href="#home">
+              <a href="#work">
                 SCROLL TO EXPLORE <ArrowDown size={13} />
               </a>
             </div>
             <CameraBack
               active={active}
               docked={docked}
-              still={still}
               screenRef={screenRef}
               scrollRef={scrollRef}
-              goTo={goTo}
-              onHello={hello}
-              email={EMAIL}
-              onFall={fall}
               overlay={detail}
               overlayOpen={detailOpen}
               closeOverlay={closeDetail}
             >
-              <section className="screen-home section-pad" id="home">
-                <h2>
-                  Serena
-                  <br />
-                  <em>Huang</em>
-                  <span className="name-period">.</span>
-                </h2>
-                <p className="hero-description">
-                  Think freely, build thoughtfully,
-                  <br />
-                  and find a little fun and wonder in between :)
-                </p>
-                <a className="text-link" href="#work">
-                  take a look into my world <ArrowDown size={16} />
-                </a>
-              </section>
               <section className="work section-pad" id="work">
                 <div className="section-heading">
                   <h2>
@@ -605,7 +579,7 @@ export default function Home() {
                     Say hello here!<span>↗</span>
                   </a>
                   <span>A WORK IN PROGRESS, LAST UPDATED NOVEMBER 2026</span>
-                  <a href="#home">
+                  <a href="#work">
                     TOP <ArrowUpRight size={13} />
                   </a>
                 </footer>
@@ -615,7 +589,6 @@ export default function Home() {
           </div>
         </section>
       </main>
-      {flash > 0 && <div key={flash} className="shutter-flash" aria-hidden="true" />}
       {falling && (
         <div
           className="fall-hole-swallow"

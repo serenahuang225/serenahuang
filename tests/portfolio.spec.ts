@@ -27,31 +27,12 @@ test("axioms, reflections, and the small-screen layout work", async ({ page }) =
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
 });
 
-test("the camera's controls get around the site", async ({ page }) => {
-  await page.goto("/#home");
+test("the screen's status line follows the section you're in", async ({ page }) => {
+  await page.goto("/#work");
   const hud = page.locator(".cam-hud");
-  const controls = page.getByRole("navigation", { name: "Camera controls" });
-  await controls.getByRole("button", { name: "Values", exact: true }).click();
-  await expect(hud).toContainText("VALUES");
-  await page.getByRole("button", { name: "▶: Photos" }).click();
-  await expect(hud).toContainText("PHOTOS");
-  await page.getByRole("button", { name: "Record: Listening" }).click();
-  await expect(hud).toContainText("LISTENING");
-  // MENU has the sections, and a second tab explaining every button
-  await page.getByRole("button", { name: "MENU: Menu" }).click();
-  await page.getByRole("tab", { name: "Button guide" }).click();
-  await expect(page.getByRole("tabpanel", { name: "Button guide" })).toContainText("Shutter");
-  await page.keyboard.press("Escape");
-  await expect(page.getByRole("dialog", { name: "Menu" })).toHaveCount(0);
-  // the shutter shows how to say hello
-  await page.getByRole("button", { name: "Shutter: say hello" }).click();
-  await expect(page.getByRole("dialog", { name: "Say hello" })).toContainText("serenahuang@mit.edu");
-  await page.keyboard.press("Escape");
-  // delete asks first
-  await page.getByRole("button", { name: "Delete: Delete…" }).click();
-  await expect(page.getByRole("alertdialog")).toContainText("Delete this page?");
-  await page.getByRole("button", { name: "No", exact: true }).click();
-  await expect(page.getByRole("alertdialog")).toHaveCount(0);
+  await expect(hud).toContainText("01 WORK");
+  await page.goto("/#listening");
+  await expect(hud).toContainText("04 LISTENING");
 });
 
 test("reduced motion skips the turn and still arrives at the camera", async ({ page }) => {
