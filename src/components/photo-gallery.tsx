@@ -42,6 +42,7 @@ export default function PhotoGallery({
                 className={`photo-preview ${active === photo.src ? "photo-preview-active" : ""}`}
                 key={photo.src}
                 data-cursor-label="View"
+                data-zoom="open"
                 onPointerEnter={(e) => {
                   if (e.pointerType === "mouse") setActive(photo.src);
                 }}
