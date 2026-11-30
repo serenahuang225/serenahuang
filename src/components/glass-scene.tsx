@@ -404,7 +404,8 @@ export default function GlassScene(props: SceneProps) {
       gl={{ alpha: true, antialias: true }}
       aria-hidden="true"
     >
-      <ambientLight intensity={0.55} />
+      {/* a little less fill light, so the white body shows its shape */}
+      <ambientLight intensity={0.4} />
       <directionalLight position={[4, 5, 6]} intensity={1.7} />
       <directionalLight position={[-5, 2, -6]} intensity={1.1} />
       <CameraRig {...props} />

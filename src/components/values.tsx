@@ -1,9 +1,9 @@
 "use client";
 import { useState } from "react";
-import { Hammer, BookOpen, Fingerprint, Activity, RotateCw } from "lucide-react";
+import { Hammer, BookOpen, Fingerprint, Activity, Plus } from "lucide-react";
 import { SERENA_AXIOMS, type Axiom } from "@/content/serena";
 
-/** The drawing on the front of each card. */
+/** The small drawing beside each value. */
 const ICONS: Record<Axiom["icon"], typeof Hammer> = {
   hammer: Hammer,
   "book-open": BookOpen,
@@ -12,69 +12,45 @@ const ICONS: Record<Axiom["icon"], typeof Hammer> = {
 };
 
 /**
- * "Values to live by": four cards that flip over to show a reflection.
- * A mouse flips a card while hovering; a click (or tap) pins it open until
- * clicked again or Escape is pressed.
+ * "Values to live by": a list of the four values. Clicking one slides its
+ * reflection open underneath (one at a time); clicking again closes it.
  */
 export default function Values() {
-  const [hovered, setHovered] = useState<string | null>(null);
-  const [pinned, setPinned] = useState<Record<string, boolean>>({});
-  const close = (id: string) => {
-    setHovered(null);
-    setPinned((p) => ({ ...p, [id]: false }));
-  };
+  const [open, setOpen] = useState<string | null>(null);
   return (
-    <div className="values-explorer">
-      <div className="value-choices" role="group" aria-label="Explore my values">
-        {SERENA_AXIOMS.map((axiom, i) => {
-          const Icon = ICONS[axiom.icon];
-          const flipped = hovered === axiom.id || !!pinned[axiom.id];
-          return (
+    <ul className="value-list" aria-label="Explore my values">
+      {SERENA_AXIOMS.map((axiom) => {
+        const Icon = ICONS[axiom.icon];
+        const isOpen = open === axiom.id;
+        return (
+          <li key={axiom.id} className={`value-item ${isOpen ? "is-open" : ""}`}>
             <button
-              key={axiom.id}
-              // value-0..3 pick each card's own little animation in globals.css
-              className={`value-flip value-${i} ${flipped ? "is-flipped" : ""}`}
-              aria-label={`${flipped ? "Close" : "Read"} ${axiom.title}`}
-              aria-expanded={flipped}
+              className="value-row"
+              aria-label={`${isOpen ? "Close" : "Read"} ${axiom.title}`}
+              aria-expanded={isOpen}
               aria-controls={`${axiom.id}-reflection`}
-              onPointerEnter={(e) => {
-                if (e.pointerType === "mouse") setHovered(axiom.id);
-              }}
-              onPointerLeave={() => setHovered(null)}
-              onClick={() => (flipped ? close(axiom.id) : setPinned((p) => ({ ...p, [axiom.id]: true })))}
-              onKeyDown={(e) => {
-                if (e.key === "Escape") close(axiom.id);
-              }}
+              onClick={() => setOpen(isOpen ? null : axiom.id)}
             >
-              <span className="value-flip-inner">
-                <span className="value-face value-front" aria-hidden={flipped}>
-                  <span className="value-card-top">
-                    <span>{axiom.number}</span>
-                    <RotateCw size={16} />
-                  </span>
-                  <span className="value-symbol" aria-hidden="true">
-                    <i />
-                    <i />
-                    <i />
-                    <Icon size={58} strokeWidth={1} />
-                  </span>
-                  <span className="value-title">{axiom.title}</span>
-                  <span className="value-prompt">{axiom.prompt}</span>
-                  <span className="flip-hint">TURN OVER A THOUGHT ↗</span>
-                </span>
-                <span id={`${axiom.id}-reflection`} className="value-face value-back" aria-hidden={!flipped}>
-                  <span className="eyebrow">
-                    AXIOM {axiom.number} / {axiom.title}
-                  </span>
-                  <span className="value-statement">{axiom.statement}</span>
-                  <span className="value-elaboration">{axiom.elaboration}</span>
-                  <span className="flip-hint">A BELIEF TO PUT INTO PRACTICE</span>
-                </span>
+              <span className="value-number">{axiom.number}</span>
+              <span className="value-icon" aria-hidden="true">
+                <Icon size={18} strokeWidth={1.5} />
               </span>
+              <span className="value-heading">
+                <span className="value-title">{axiom.title}</span>
+                <span className="value-prompt">{axiom.prompt}</span>
+              </span>
+              <Plus className="value-toggle" size={18} aria-hidden="true" />
             </button>
-          );
-        })}
-      </div>
-    </div>
+            {/* always in the page so it can slide; hidden from keyboards and screen readers while closed */}
+            <div id={`${axiom.id}-reflection`} className="value-panel" inert={!isOpen} aria-hidden={!isOpen}>
+              <div>
+                <p className="value-statement">{axiom.statement}</p>
+                <p className="value-elaboration">{axiom.elaboration}</p>
+              </div>
+            </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 }

@@ -5,7 +5,7 @@ import "@fontsource-variable/dm-sans";
 import "./globals.css";
 import "./camera.css";
 export const metadata: Metadata = {
-  title: "Serena Huang — Through the Glass",
+  title: "Serena Huang",
   description:
     "Serena Huang. MIT student exploring mathematics, artificial intelligence, and the things that make us human. Selected projects, writing, photographs, and everyday curiosities.",
 };
