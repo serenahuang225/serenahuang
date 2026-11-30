@@ -25,9 +25,7 @@ body {
   font-size: 15px;
   -webkit-font-smoothing: antialiased;
 }
-body:has(dialog[open]) {
-  overflow: hidden;
-}
+
 button,
 a {
   -webkit-tap-highlight-color: transparent;
@@ -73,7 +71,7 @@ h2 {
   letter-spacing: -0.045em;
 }
 h2 {
-  font-size: clamp(52px, 5.7vw, 88px);
+  font-size: clamp(52px, 5.7cqw, 88px);
   line-height: 1.02;
 }
 h2 em,
@@ -131,60 +129,12 @@ main {
   letter-spacing: 0;
   margin-top: 7px;
 }
-.header nav {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-  display: flex;
-  gap: 2px;
-  align-items: center;
-  padding: 5px;
-  border: 1px solid #fff8;
-  border-radius: 100px;
-  background: #f9f3ec99;
-  box-shadow:
-    0 3px 22px #59384807,
-    inset 0 1px #fff8;
-  backdrop-filter: blur(20px);
-  color: #53414c;
-}
-.header nav a {
-  font-size: 12px;
-  padding: 10px 15px;
-  border-radius: 30px;
-  transition: background 0.25s;
-}
-.header nav a:hover {
-  background: #ffffff70;
-}
-.header nav a.active {
-  background: #ffffffc9;
-  box-shadow: 0 2px 6px #58394b09;
-}
-.nav-home {
-  font-family: var(--serif);
-  font-size: 18px;
-  line-height: 14px;
-}
+
 .header-contact {
   display: flex;
   align-items: center;
   gap: 10px;
   font-size: 12px;
-}
-.header-dark {
-  color: #f3e7e7;
-}
-.header-dark nav {
-  background: #3f2a4280;
-  border-color: #cbb4c332;
-  color: #f1e2e8;
-}
-.header-dark nav a:hover {
-  background: #ffffff12;
-}
-.header-dark nav a.active {
-  background: #ffffff20;
 }
 
 /* ================================================== Hero (home): the name, and the lens you scroll into */
@@ -620,7 +570,7 @@ main {
   margin-top: 30px;
 }
 .about-layout h2 {
-  font-size: clamp(48px, 5.5vw, 82px);
+  font-size: clamp(48px, 5.5cqw, 82px);
 }
 .about-copy {
   font-size: 14px;
@@ -745,41 +695,39 @@ footer > a:last-child {
   margin-left: 13px;
 }
 
-/* ================================================== Motion toggle (bottom left) */
-.motion-toggle {
-  position: fixed;
-  bottom: 17px;
-  left: 18px;
-  z-index: 35;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  border: 1px solid #cbb8bf45;
-  background: #faf0e5bd;
-  backdrop-filter: blur(12px);
-  border-radius: 30px;
-  padding: 9px 12px;
-  font-size: 9px;
-  color: #6a535f;
-  box-shadow: 0 3px 15px #3a1f3708;
+/* ================================================== Project and photo, opened over the screen */
+/* the dimmed backdrop inside the screen (the panel is .screen-dialog) */
+.screen-overlay {
+  position: absolute;
+  inset: var(--hud) 0 0;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: #281b3090;
+  backdrop-filter: blur(10px);
+  animation: screen-overlay-in 0.25s ease;
 }
-
-/* ================================================== Dialogs: project detail and photo viewer */
-dialog {
+@keyframes screen-overlay-in {
+  from {
+    opacity: 0;
+  }
+}
+.screen-dialog {
+  position: relative;
+  overflow-y: auto;
+  scrollbar-width: thin;
   border: 1px solid #e8d8dd90;
   border-radius: 12px;
   color: var(--ink);
   background: #f0e6df;
   padding: 0;
-  max-height: 88svh;
-  width: min(720px, 92vw);
+  max-height: 100%;
+  width: min(720px, 92cqw);
   max-width: none;
   box-shadow: 0 25px 100px #170f3e55;
 }
-dialog::backdrop {
-  background: #281b3090;
-  backdrop-filter: blur(10px);
-}
+
 .dialog-close {
   position: absolute;
   right: 15px;
@@ -850,11 +798,11 @@ dialog::backdrop {
 .photo-dialog {
   background: #302535;
   color: #ebdce4;
-  width: min(1050px, 94vw);
+  width: min(1050px, 94cqw);
 }
 .photo-dialog > img {
   display: block;
-  max-height: 75svh;
+  max-height: 70svh;
   width: 100%;
   object-fit: contain;
 }
@@ -865,12 +813,14 @@ dialog::backdrop {
 
 /* ================================================== Responsive: wide screens, tablets, phones */
 @media (min-width: 1600px) {
-  .section-pad {
-    padding-left: max(9%, calc((100vw - 1320px) / 2));
-    padding-right: max(9%, calc((100vw - 1320px) / 2));
-  }
   .hero-copy {
     left: 17%;
+  }
+}
+@container screen (min-width: 1600px) {
+  .section-pad {
+    padding-left: max(9%, calc((100cqw - 1320px) / 2));
+    padding-right: max(9%, calc((100cqw - 1320px) / 2));
   }
 }
 @media (max-width: 1000px) {
@@ -896,6 +846,13 @@ dialog::backdrop {
   .hero-description {
     font-size: 12px;
   }
+  .sculpture-caption {
+    left: 62%;
+    top: 74%;
+    font-size: 9px;
+  }
+}
+@container screen (max-width: 1000px) {
   .section-pad {
     padding-left: 7%;
     padding-right: 7%;
@@ -927,11 +884,6 @@ dialog::backdrop {
   .about-layout {
     gap: 7%;
   }
-  .sculpture-caption {
-    left: 62%;
-    top: 74%;
-    font-size: 9px;
-  }
 }
 @media (max-width: 700px) {
   html {
@@ -948,20 +900,6 @@ dialog::backdrop {
     font-size: 16px;
   }
   .header-contact {
-    display: none;
-  }
-  .header nav {
-    position: static;
-    transform: none;
-    margin-left: auto;
-    padding: 4px;
-    gap: 0;
-  }
-  .header nav a {
-    font-size: 10px;
-    padding: 9px 10px;
-  }
-  .header nav a:first-child {
     display: none;
   }
   .hero-sticky {
@@ -1019,6 +957,8 @@ dialog::backdrop {
   .hero-bottom a {
     gap: 9px;
   }
+}
+@container screen (max-width: 700px) {
   .section-pad {
     padding: 70px 7% 0;
   }
@@ -1179,12 +1119,6 @@ dialog::backdrop {
   footer > a:last-child {
     font-size: 6px;
   }
-  .motion-toggle {
-    padding: 8px 10px;
-    font-size: 8px;
-    bottom: 12px;
-    left: 12px;
-  }
   .dialog-content {
     padding: 26px;
   }
@@ -1208,10 +1142,6 @@ dialog::backdrop {
   }
 }
 @media (max-width: 370px) {
-  .header nav a {
-    padding: 9px 7px;
-    font-size: 9px;
-  }
   .wordmark {
     font-size: 28px;
   }
@@ -1224,6 +1154,8 @@ dialog::backdrop {
   .hero-copy {
     top: 16%;
   }
+}
+@container screen (max-width: 370px) {
   .project-art {
     height: 310px;
   }
@@ -1242,13 +1174,7 @@ html[data-motion="still"] *::after {
   animation: none !important;
   transition: none !important;
 }
-html[data-motion="still"] .hero {
-  height: 100svh;
-  min-height: 720px;
-}
-html[data-motion="still"] .hero-sticky {
-  position: relative;
-}
+
 html[data-motion="still"] .project:hover .project-art {
   transform: none;
 }
@@ -1258,7 +1184,7 @@ html[data-motion="still"] .project:hover .project-art {
   }
   *,
   *::before,
-  *::after {
+    *::after {
     animation: none !important;
     transition: none !important;
   }
@@ -1281,20 +1207,12 @@ html[data-motion="still"] .project:hover .project-art {
   }
 }
 @media (pointer: coarse) {
-  .header nav a {
-    min-height: 40px;
-    display: flex;
-    align-items: center;
-  }
   .filters button {
     min-height: 44px;
   }
   .floating-thought button {
     min-width: 44px;
     min-height: 44px;
-  }
-  .motion-toggle {
-    min-height: 40px;
   }
 }
 .hero-bottom {
@@ -1379,127 +1297,6 @@ html[data-motion="still"] .project:hover .project-art {
   background: #86b6ed;
 }
 
-/* ================================================== Lens navigation and its menu */
-/* The lens: one fixed 600px box. page.tsx moves and scales it with a
-   transform as you scroll, so the WebGL canvas inside never resizes. */
-.lens-navigation {
-  position: fixed;
-  z-index: 12;
-  left: 0;
-  top: 0;
-  width: 600px;
-  height: 600px;
-  transform-origin: 0 0;
-  will-change: transform;
-  pointer-events: none;
-}
-.lens-render {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.lens-trigger {
-  position: absolute;
-  inset: 15%;
-  border-radius: 50%;
-  pointer-events: auto;
-  padding: 0;
-}
-.lens-trigger > span {
-  position: absolute;
-  bottom: -38px;
-  left: 50%;
-  transform: translateX(-50%);
-  white-space: nowrap;
-  font-size: 14px;
-  letter-spacing: 0.13em;
-  color: #6f617c;
-  background: #f5f2fa99;
-  backdrop-filter: blur(12px);
-  padding: 12px 18px;
-  border: 1px solid #fff7;
-  border-radius: 30px;
-}
-.lens-trigger:focus-visible {
-  outline: 2px solid #a8a0bf;
-  outline-offset: 10px;
-}
-/* once docked in the corner, the lens has no label */
-.lens-docked .lens-trigger > span {
-  display: none;
-}
-.lens-fallback {
-  position: absolute;
-  inset: 15%;
-  border-radius: 50%;
-  border: 8px solid #c9c9d3;
-  box-shadow:
-    inset 2px 2px 4px #fff,
-    0 15px 50px #57466320;
-}
-.lens-fallback i {
-  position: absolute;
-  inset: 5%;
-  border-radius: 50%;
-  border: 1px solid #f1ecff99;
-}
-.lens-fallback i:nth-child(2) {
-  inset: 10%;
-}
-.lens-fallback i:nth-child(3) {
-  inset: 28%;
-  border: 2px solid #d7d0e3;
-}
-.lens-fallback-muted {
-  opacity: 0.08;
-}
-.lens-menu {
-  width: min(400px, 100%);
-  background: linear-gradient(140deg, #f3eff8f5, #ded8e9f5);
-  border: 1px solid #fff9;
-  border-radius: 24px;
-  padding: 24px 30px;
-  box-shadow: 0 30px 100px #10051a30;
-  color: #3b294b;
-}
-.lens-menu-heading {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 15px;
-  font-size: 10px;
-  letter-spacing: 0.14em;
-}
-.lens-menu-heading button {
-  height: 40px;
-  width: 40px;
-  display: grid;
-  place-items: center;
-}
-.lens-menu > a {
-  display: flex;
-  align-items: center;
-  gap: 22px;
-  padding: 16px 0;
-  font-family: var(--serif);
-  font-size: 31px;
-  border-top: 1px solid #6e587524;
-}
-.lens-menu > a > span {
-  font-family: var(--sans);
-  font-size: 10px;
-  color: #8b7b97;
-}
-.lens-menu > a > svg {
-  margin-left: auto;
-}
-.lens-menu > a[aria-current="location"] {
-  color: #947ca9;
-}
-.lens-menu > a:hover {
-  color: #795a92;
-}
-
 /* ================================================== Silver cursor (mouse only) */
 .silver-cursor-ring,
 .silver-cursor-dot {
@@ -1558,21 +1355,13 @@ html[data-cursor="silver"] *::after {
   border-color: #fff;
   box-shadow: 0 2px 20px #1c0d2922;
 }
-body:has(dialog[open]) .silver-cursor-ring,
-body:has(dialog[open]) .silver-cursor-dot {
-  opacity: 0 !important;
-}
-html[data-cursor="silver"] body:has(dialog[open]) * {
-  cursor: auto !important;
-}
-html[data-cursor="silver"] body:has(dialog[open]) button,
-html[data-cursor="silver"] body:has(dialog[open]) a {
-  cursor: pointer !important;
-}
+
 @media (max-width: 700px) {
   .sculpture-caption {
     display: none;
   }
+}
+@container screen (max-width: 700px) {
   .about footer {
     padding-bottom: 145px;
   }
@@ -1582,32 +1371,6 @@ html[data-cursor="silver"] body:has(dialog[open]) a {
   .silver-cursor-dot {
     display: none;
   }
-}
-.lens-dialog {
-  width: min(440px, 92vw);
-  border: 0;
-  background: transparent;
-  box-shadow: none;
-  border-radius: 24px;
-  padding: 0;
-  overflow: auto;
-}
-.lens-dialog .lens-menu {
-  width: 100%;
-}
-.lens-dialog::backdrop {
-  background: #0d071b88;
-  backdrop-filter: blur(16px);
-}
-.lens-fallback {
-  background: radial-gradient(
-    circle,
-    #e8e3f566 28%,
-    #bdb5ce88 29%,
-    #d4cbe44d 43%,
-    #f4f1fb88 65%,
-    #b4adca55
-  );
 }
 
 /* ================================================== Photo gallery toggle and music track list */
@@ -1675,29 +1438,11 @@ html[data-cursor="silver"] audio * {
   }
 }
 
-/* ================================================== Hero scroll: the work section slides up over the hero */
-/* Travel through the camera as the next chapter comes into view. */
-.hero {
-  height: 200svh;
-  min-height: 0;
-}
-.work {
-  position: relative;
-  margin-top: -100svh;
-}
+/* ================================================== Intro: the name fades as the camera turns */
 .hero-copy {
   opacity: calc(1 - var(--entry) * 3.8);
 }
-/* page.tsx turns pointer events off while the lens zooms past: hide the label then */
-.lens-navigation[style*="pointer-events: none"] .lens-trigger {
-  pointer-events: none;
-}
-.lens-navigation[style*="pointer-events: none"] .lens-trigger > span {
-  opacity: 0;
-}
-html[data-motion="still"] .work {
-  margin-top: 0;
-}
+
 .writing-layout {
   grid-template-columns: 0.8fr 1.4fr;
   gap: 7%;
@@ -1810,7 +1555,7 @@ html[data-motion="still"] .work {
   margin-top: 20px;
   letter-spacing: -0.03em;
 }
-@media (max-width: 850px) {
+@container screen (max-width: 850px) {
   .writing-layout {
     grid-template-columns: 1fr;
     gap: 35px;
@@ -1826,19 +1571,10 @@ html[data-motion="still"] .work {
     gap: 30px;
   }
 }
-@media (max-width: 500px) {
+@container screen (max-width: 500px) {
   .value-symbol {
     height: 85px;
   }
-}
-
-/* ================================================== Lens aperture: the glass opens as you scroll in */
-.lens-intro .lens-render {
-  mask-image: radial-gradient(
-    circle at 50% 50%,
-    transparent var(--aperture, 0%),
-    #000 var(--aperture-edge, 0%)
-  );
 }
 
 /* ================================================== Photo ribbons */
@@ -1903,7 +1639,7 @@ html[data-motion="still"] .work {
     filter: saturate(1);
   }
 }
-@media (max-width: 900px) {
+@container screen (max-width: 900px) {
   .photo-ribbon {
     height: 180px;
     gap: 10px;
@@ -1915,7 +1651,7 @@ html[data-motion="still"] .work {
     display: none;
   }
 }
-@media (max-width: 600px) {
+@container screen (max-width: 600px) {
   .photo-ribbon {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -2193,7 +1929,7 @@ html[data-motion="still"] .work {
     opacity: 1;
   }
 }
-@media (max-width: 1100px) {
+@container screen (max-width: 1100px) {
   .writing-layout {
     grid-template-columns: 1fr;
     gap: 35px;
@@ -2203,7 +1939,7 @@ html[data-motion="still"] .work {
     min-height: 395px;
   }
 }
-@media (max-width: 700px) {
+@container screen (max-width: 700px) {
   .chapter-book {
     grid-template-columns: 1fr;
   }
@@ -2243,7 +1979,7 @@ html[data-motion="still"] .work {
     font-size: 46px;
   }
 }
-@media (max-width: 600px) {
+@container screen (max-width: 600px) {
   .value-choices {
     grid-template-columns: 1fr;
   }
@@ -2267,7 +2003,6 @@ html[data-motion="still"] .work {
     font-size: 26px;
   }
 }
-
 
 /* ================================================== Record collection: a small, tactile stack of sleeves */
 .record-collection {
@@ -2359,7 +2094,7 @@ html[data-motion="still"] .work {
 }
 .sleeve-caption strong {
   display: block;
-  font: clamp(20px, 2.3vw, 31px)/1.07 var(--serif);
+  font: clamp(20px, 2.3cqw, 31px)/1.07 var(--serif);
 }
 .sleeve-caption small {
   display: block;
@@ -2414,7 +2149,7 @@ html[data-motion="still"] .work {
     rotate: 360deg;
   }
 }
-@media (max-width: 700px) {
+@container screen (max-width: 700px) {
   .record-collection {
     padding: 40px 45px 0 10px;
   }
@@ -2486,9 +2221,9 @@ html[data-motion="still"] .work {
 .fall-hole-pit i:nth-child(5) { left: 39%; animation-delay: 2.8s; }
 @keyframes fall-hole-speck {
   0% { transform: translateY(6px); opacity: 0; }
-  35% { opacity: 0.9; }
-  100% { transform: translateY(-14px); opacity: 0; }
-}
+    35% { opacity: 0.9; }
+    100% { transform: translateY(-14px); opacity: 0; }
+  }
 .fall-hole:hover,
 .fall-hole:focus-visible {
   transform: scale(1.12, 1.18);

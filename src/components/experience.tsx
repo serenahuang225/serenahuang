@@ -56,7 +56,7 @@ export default function Experience() {
     setChapter(next);
   };
   return (
-    <div className="experience chapter-experience">
+    <div className="experience chapter-experience" id="experience">
       <div className="experience-heading">
         <span className="eyebrow">PLACES I’VE LEARNED BY DOING</span>
         <h3>

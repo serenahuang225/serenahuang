@@ -3,6 +3,7 @@ import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "@fontsource-variable/dm-sans";
 import "./globals.css";
+import "./camera.css";
 export const metadata: Metadata = {
   title: "Serena Huang — Through the Glass",
   description:
