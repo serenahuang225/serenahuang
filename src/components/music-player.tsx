@@ -133,12 +133,11 @@ export default function MusicPlayer() {
         </div>
       </div>
       <div className="listening-copy">
-        <span className="eyebrow">A DIFFERENT KIND OF NOTE</span>
         <h2>
           Life has
           <br />a <em>soundtrack.</em>
         </h2>
-        <p>Flip through a few favorites. Pick a record, stay a while.</p>
+        <p>A couple of my favorites currently.</p>
         <div className="music-player">
           <div className="music-track-list">
             {listening.map((track, i) => {

@@ -3,42 +3,49 @@ import { useState } from "react";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import { pad2 } from "@/lib/format";
 
-/** The chapters, newest first. */
+/** The chapters, oldest first (the book opens on the newest, at the end). */
 const experience = [
   {
-    organization: "Jane Street",
-    role: "AMP Scholar",
-    date: "JUN — JUL 2026",
+    organization: "Ariel Premium Supply",
+    role: "Software Engineer Intern",
+    date: "SUMMERS 2022 & 2023",
     description:
-      "200+ hours immersed in combinatorics, probability, number theory, and algorithms. Placed in the top five of 78 in an algorithmic trading competition using reinforcement learning and rule-based strategies.",
+      "Used transfer learning (EfficientNet, PyTorch) on 10K+ U.S. trademark images to flag near-duplicate logos, and added a vector database to the production logo search, with 85% retrieval success. Built a scraping pipeline for 600+ client records a day, saving 15+ hours a week.",
   },
   {
-    organization: "Bear Studios",
-    role: "Technology Consultant",
-    date: "DEC 2023 — APR 2026",
+    organization: "NASA & UT Austin",
+    role: "Aerospace Research Intern, SEES Program",
+    date: "MAY — AUG 2024",
     description:
-      "Built a digital placemaking mobile app for 50+ local businesses with React Native, Express, SQL, and AWS. Redesigned a celebrity gifting client’s website featuring more than 50 brand partners.",
+      "Used k-means clustering and cosine similarity to compare 50+ building materials, finding Portland cement and brick to be 93.5% matches for lunar basalt and regolith for Artemis mission planning. Cataloged 7.9K+ stars from NASA data, and was invited to present at the American Geophysical Union’s 2024 Fall Meeting.",
   },
   {
     organization: "Stanford Code in Place",
     role: "Section Leader",
     date: "APR — JUN 2025",
     description:
-      "Mentored 15 students through weekly Python discussion sections, debugging sessions, and individual code feedback as part of Stanford’s global introductory programming program.",
+      "Selected from a competitive global pool to teach Python through Stanford’s CS106A course, which reaches 40K+ learners. Mentored 15 students through weekly discussion sections, debugging, problem-solving, and detailed code feedback.",
   },
   {
-    organization: "NASA & UT Austin",
-    role: "Aerospace Research Intern",
-    date: "MAY — AUG 2024",
+    organization: "Bear Studios",
+    role: "Technology Consultant",
+    date: "DEC 2023 — APR 2026",
     description:
-      "Used clustering and similarity analysis to study terrestrial analogues for lunar materials. Also analyzed more than 7,900 stars in Andromeda and was invited to present at the 2024 American Geophysical Union Fall Meeting.",
+      "Built a digital placemaking mobile app for 50+ local businesses with React Native, Express, SQL, and AWS, bringing in map APIs, live video, and sensor data. Rebuilt a celebrity gift bag client’s website in Figma and React, featuring 50+ brand partners and 100+ A-list events, including the Grammys and Emmys.",
   },
   {
-    organization: "Ariel Premium Supply",
-    role: "Software Engineer Intern",
-    date: "SUMMERS 2022 & 2023",
+    organization: "Jane Street",
+    role: "Scholar, Academy of Math & Programming",
+    date: "JUN — JUL 2026",
     description:
-      "Built image similarity models for a logo search pipeline, working with more than 10,000 images. Earlier work included automated data collection and an NLP pipeline for redacting personal information.",
+      "200+ hours of advanced coursework in combinatorics, probability, number theory, and algorithms, taught by IMO medalists, plus industry talks on machine learning and financial engineering. Placed in the top five of 78 in an algorithmic trading competition using reinforcement learning and rule-based strategies.",
+  },
+  {
+    organization: "MIT Sloan (CAMS)",
+    role: "Undergraduate Research Assistant, Cybersecurity at MIT Sloan",
+    date: "SEP 2026 — PRESENT",
+    description:
+      "Evaluating phishing generation and detection across 8 open-weight and frontier LLMs: how model size and agentic scaffolding change the results, with generator-critic refinement loops built on Hugging Face Transformers and 4-bit quantization.",
   },
 ];
 /**
@@ -46,7 +53,7 @@ const experience = [
  * one chapter per page on the right. Arrow keys turn the page.
  */
 export default function Experience() {
-  const [chapter, setChapter] = useState(0);
+  const [chapter, setChapter] = useState(experience.length - 1);
   // which way the page turns (picks the turn-forward / turn-backward animation)
   const [direction, setDirection] = useState<"forward" | "backward">("forward");
   const item = experience[chapter];
@@ -58,7 +65,6 @@ export default function Experience() {
   return (
     <div className="experience chapter-experience" id="experience">
       <div className="experience-heading">
-        <span className="eyebrow">PLACES I’VE LEARNED BY DOING</span>
         <h3>
           A few chapters <em>so far.</em>
         </h3>

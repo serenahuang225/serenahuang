@@ -9,7 +9,7 @@ import PhotoGallery from "@/components/photo-gallery";
 import FallHole from "@/components/fall-hole";
 import CameraBack from "@/components/camera-back";
 import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowUpRight, ArrowDown, ArrowRight, X, Headphones } from "lucide-react";
+import { ArrowUpRight, ArrowDown, ArrowRight, X } from "lucide-react";
 import { quotes, projects, type Photo } from "@/content/serena";
 import type { SectionId } from "@/lib/camera-layout";
 import { clamp } from "@/lib/format";
@@ -370,9 +370,6 @@ export default function Home() {
         Skip to the camera
       </a>
       <header className="header">
-        <a className="wordmark" href="#home" aria-label="Serena Huang, open the camera">
-          ssh
-        </a>
         <a className="header-contact" href={`mailto:${EMAIL}`}>
           Say hello <ArrowUpRight size={15} />
         </a>
@@ -390,9 +387,6 @@ export default function Home() {
               </div>
             )}
             <div className="hero-copy">
-              <p className="eyebrow">
-                <span className="status-dot" /> ALWAYS IN MOTION
-              </p>
               <h1>
                 Serena
                 <br />
@@ -414,12 +408,7 @@ export default function Home() {
               data-cursor-label="Look"
               onClick={() => goTo("home")}
             />
-            <div className="sculpture-caption">
-              <span>001 — BEHIND THE CAMERA</span>
-              <span>Scroll to turn it around. Every button opens something.</span>
-            </div>
             <div className="hero-bottom">
-              <span>MATHEMATICS, AI & THE THINGS THAT MAKE US HUMAN</span>
               <a href="#home">
                 SCROLL TO EXPLORE <ArrowDown size={13} />
               </a>
@@ -439,9 +428,6 @@ export default function Home() {
               closeOverlay={closeDetail}
             >
               <section className="screen-home section-pad" id="home">
-                <p className="eyebrow">
-                  <span className="status-dot" /> ALWAYS IN MOTION
-                </p>
                 <h2>
                   Serena
                   <br />
@@ -458,10 +444,6 @@ export default function Home() {
                 </a>
               </section>
               <section className="work section-pad" id="work">
-                <div className="section-top">
-                  <span className="eyebrow">01 / THINGS I’VE BUILT</span>
-                  <span className="quiet">A few ideas I've brought to life.</span>
-                </div>
                 <div className="section-heading">
                   <h2>
                     Curiosity,
@@ -505,9 +487,6 @@ export default function Home() {
                   ))}
                 </div>
                 <div className="work-foot">
-                  <span>
-                    From learning patterns to making everyday life a little better.
-                  </span>
                   <a
                     href="https://github.com/serenahuang225"
                     target="_blank"
@@ -522,17 +501,11 @@ export default function Home() {
                 </div>
               </section>
               <section className="writing section-pad" id="values">
-                <div className="section-top">
-                  <span className="eyebrow">02 / VALUES TO LIVE BY</span>
-                  <span className="quiet">
-                    Thoughtfull: full of thoughts and thoughtful
-                  </span>
-                </div>
                 <div className="writing-layout">
                   <div className="writing-intro">
                     <h2>
                       A few things
-                      <br />I <em>live by.</em>
+                      <br />I live by.
                     </h2>
                     <p>
                       A set of axioms I've chosen to meditate, build on,
@@ -546,24 +519,14 @@ export default function Home() {
                 <div className="section-whisper">“Think freely and openly.”</div>
               </section>
               <section className="photos section-pad" id="photos">
-                <div className="section-top">
-                  <span className="eyebrow">03 / THROUGH MY EYES</span>
-                  <span className="quiet">
-                    An invitation to look a little closer.
-                  </span>
-                </div>
                 <div className="photo-heading">
                   <h2>
-                    The in-between
+                    Life through
                     <br />
-                    <em>is everything.</em>
+                    <em>my eyes.</em>
                   </h2>
                   <p>
-                    A place for the things I notice.
-                    <br />
-                    Small, big; simple, complex; light, dark; all beautiful.
-                    <br />
-                    Moments worth keeping.
+                    It&apos;s sometimes nice to slow down and look a little closer at all the beauty in our world!
                   </p>
                 </div>
                 <PhotoGallery onOpen={setPhoto} />
@@ -573,10 +536,6 @@ export default function Home() {
                 </div>
               </section>
               <section className="listening section-pad" id="listening">
-                <div className="section-top">
-                  <span className="eyebrow">04 / THE SOUNDTRACK</span>
-                  <Headphones size={18} />
-                </div>
                 <MusicPlayer />
                 <div className="section-whisper">
                   “Optimize your life, which means taking into account time for
@@ -584,10 +543,6 @@ export default function Home() {
                 </div>
               </section>
               <section className="about section-pad" id="about">
-                <div className="section-top">
-                  <span className="eyebrow">05 / WHO I AM</span>
-                  <span className="quiet">Still learning, always becoming.</span>
-                </div>
                 <div className="about-layout">
                   <h2>
                     Head in the
@@ -632,13 +587,6 @@ export default function Home() {
                   </div>
                 </div>
                 <Experience />
-                <div className="contact-line">
-                  <span>Good conversations start somewhere.</span>
-                  <a href="mailto:serenahuang@mit.edu">
-                    Let’s say hello.
-                    <ArrowUpRight />
-                  </a>
-                </div>
                 <div className="floating-thought">
                   <span className="thought-star">✳</span>
                   <div>
@@ -653,10 +601,10 @@ export default function Home() {
                   </button>
                 </div>
                 <footer>
-                  <a className="footer-signature" href="#home">
-                    Serena Huang<span>↗</span>
+                  <a className="footer-signature" href={`mailto:${EMAIL}`}>
+                    Say hello here!<span>↗</span>
                   </a>
-                  <span>A WORK IN PROGRESS, LAST UPDATED SEPTEMBER 2026</span>
+                  <span>A WORK IN PROGRESS, LAST UPDATED NOVEMBER 2026</span>
                   <a href="#home">
                     TOP <ArrowUpRight size={13} />
                   </a>

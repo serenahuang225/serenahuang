@@ -8,11 +8,11 @@ import { clamp, pad2 } from "@/lib/format";
 const GUIDE: Array<[string, string]> = [
   ["Tabs", "Change section"],
   ["MENU", "Sections and this guide"],
-  ["▶", "Photos"],
-  ["?", "Values"],
-  ["i", "Experience"],
-  ["● Record", "Listening"],
   ["⌂", "Home"],
+  ["?", "Values"],
+  ["▶", "Photos"],
+  ["● Record", "Listening"],
+  ["i", "Experience"],
   ["⊕ ⊖", "Zoom in and out"],
   ["Shutter", "Say hello"],
   ["Delete", "Don't press it twice"],
@@ -389,20 +389,21 @@ export default function CameraBack(props: Props) {
           <button type="button" className="cam-btn cam-btn-menu" aria-label="MENU: Menu" onClick={toggleMenu}>
             <span aria-hidden="true">MENU</span>
           </button>
-          <button type="button" className="cam-btn" aria-label="▶: Photos" onClick={() => go("photos")}>
-            <span aria-hidden="true">▶</span>
+          {/* the sections, in the order they come on the page */}
+          <button type="button" className="cam-btn cam-wide" aria-label="Home" onClick={() => go("home")}>
+            <House aria-hidden="true" />
           </button>
           <button type="button" className="cam-btn" aria-label="?: Values" onClick={() => go("values")}>
             <span aria-hidden="true">?</span>
           </button>
-          <button type="button" className="cam-btn cam-btn-i" aria-label="i: Experience" onClick={() => go("experience")}>
-            <span aria-hidden="true">i</span>
+          <button type="button" className="cam-btn" aria-label="▶: Photos" onClick={() => go("photos")}>
+            <span aria-hidden="true">▶</span>
           </button>
           <button type="button" className="cam-btn cam-btn-rec" aria-label="Record: Listening" onClick={() => go("listening")}>
             <i aria-hidden="true" />
           </button>
-          <button type="button" className="cam-btn cam-wide" aria-label="Home" onClick={() => go("home")}>
-            <House aria-hidden="true" />
+          <button type="button" className="cam-btn cam-btn-i" aria-label="i: Experience" onClick={() => go("experience")}>
+            <span aria-hidden="true">i</span>
           </button>
           <button type="button" className="cam-btn cam-wide" aria-label="⊕: Zoom in" onClick={zoomIn}>
             <ZoomIn aria-hidden="true" />

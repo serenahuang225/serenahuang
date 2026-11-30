@@ -308,9 +308,9 @@ export const listening: Track[] = [
       "/music/Jeremy Zuckerman, Hong Wang, Vanessa Freebairn-Smith - Return to the Eternal Wind (feat. Hong Wang & Vanessa Freebairn-Smith).mp3",
   },
   {
-    title: "Odysseus",
-    artist: "Ludwig Göransson",
-    audio: "/music/Ludwig Göransson - Odysseus.mp3",
+    title: "Jyn Erso & Hope Suite",
+    artist: "Michael Giacchino",
+    audio: "/music/Michael Giacchino - Jyn Erso & Hope Suite.mp3",
   },
   {
     title: "Sirens",

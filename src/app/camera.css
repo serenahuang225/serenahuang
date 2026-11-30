@@ -25,6 +25,8 @@
   z-index: 1;
   pointer-events: none;
   opacity: calc(1 - var(--dock, 0));
+  /* a soft shadow under the white camera, so it stands out from the pale background */
+  filter: drop-shadow(0 26px 34px rgb(70 48 78 / 0.22)) drop-shadow(0 6px 10px rgb(70 48 78 / 0.14));
 }
 .scene-canvas * {
   pointer-events: none !important;
@@ -523,7 +525,7 @@ html[data-docked] .header {
     transition: none;
   }
   .cam-blink,
-  .shutter-flash {
+.shutter-flash {
     display: none;
   }
 }
@@ -537,12 +539,7 @@ html[data-docked] .header {
   padding-bottom: 80px;
   background: linear-gradient(180deg, #f5f0e9, #efdfdd);
 }
-.screen-home .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  color: #74656f;
-}
+
 .screen-home h2 {
   margin: 34px 0 26px;
   font-size: clamp(84px, 11cqw, 172px);
