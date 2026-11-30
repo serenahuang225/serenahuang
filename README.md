@@ -3,10 +3,9 @@
 A personal site built with Next.js, React and TypeScript. The home page opens
 on a white 3D camera; scrolling turns it around and zooms into the screen on
 its back until that screen fills the window, and the website lives in it:
-work, values, photos, music and an about section. A strip of camera controls
-along the bottom gets you around. At the very
-bottom, a little glowing hole (or pressing delete twice) drops you into **the
-Underground**, a small 3D game.
+work, values, photos, music and an about section, with a camera-style status
+line along the top. At the very bottom, a little glowing hole drops you into
+**the Underground**, a small 3D game.
 
 ## Run it
 
@@ -43,7 +42,7 @@ The experience "book" lives in `src/components/experience.tsx`.
 | File | What it is |
 | --- | --- |
 | `src/app/page.tsx` | The home page: the intro, the scroll that turns the camera, every section, and the project and photo views |
-| `src/components/camera-back.tsx` | Inside the camera: the screen (in its bezel), the controls along the bottom, MENU and its button guide, zoom, saying hello, delete |
+| `src/components/camera-back.tsx` | Inside the camera: the screen in its bezel, and the status line (section and battery) |
 | `src/lib/camera-layout.ts` | Where every part of the 3D camera is, in millimetres, and the list of sections |
 | `src/components/glass-scene.tsx` | The 3D camera that turns around during the intro (react-three-fiber) |
 | `src/app/globals.css` | All section styles, in labelled sections (search for `====`). They respond to the screen's width (`@container screen`), not the window's |
@@ -56,12 +55,6 @@ The experience "book" lives in `src/components/experience.tsx`.
 
 Motion: the site follows the system's reduced-motion setting
 (`html[data-motion="still"]`): the camera doesn't turn, it just appears.
-
-The camera's controls, along the bottom: section tabs; MENU (every section,
-and a second tab explaining every button); ▶ Photos, ? Values, i Experience,
-the red record button Listening, ⌂ Home; ⊕ and ⊖ zoom; delete (twice) falls
-into the Underground; the shutter shows the email address. Escape backs out
-of anything. On phones only the buttons that fit are shown.
 
 ## The Underground (`/underground`)
 

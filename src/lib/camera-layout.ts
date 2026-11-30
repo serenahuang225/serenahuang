@@ -141,7 +141,6 @@ export const HOT_SHOE = { x: 55, y: 0, w: 18, h: 3.2 };
 
 /** Sections, in the order the mode dial clicks through them. Each id is an element id in the screen. */
 export const SECTIONS = [
-  { id: "home", label: "Home", mark: "AUTO" },
   { id: "work", label: "Work", mark: "W" },
   { id: "values", label: "Values", mark: "V" },
   { id: "photos", label: "Photos", mark: "P" },
